@@ -1,10 +1,10 @@
 ### ADPenetrance function documentation
-###### *Updated 14/10/2022*
-###### The repository is maintained by Thomas Spargo (<thomas.spargo@kcl.ac.uk>) - please reach out with any questions.
+___Updated 14/10/2022___
 
-***
+_The repository is maintained by Thomas Spargo (<thomas.spargo@kcl.ac.uk>) - please reach out with any questions._
+___
   #### Description
-The `adpenetrance` R function can be used to calculate the pentrance of a germline genetic variant, or set of variants, which are pathogenic for an autosomal dominant phenotype. Penetrance can be estimated with or without confidence intervals. The calculation is based on the rate at which one family disease structure ('disease state') occurs across a valid subset of disease states in people who harbour the assessed variant the average sibship size of those people sampled these data, and the disease risk for people not harbouring the tested variant. 
+The `adpenetrance` R function can be used to calculate the pentrance of a germline genetic variant, or aggregation of variants, which are pathogenic for an autosomal dominant phenotype. Penetrance can be estimated with or without confidence intervals. The calculation is based on the rate at which one family disease structure ('disease state') occurs across a valid subset of disease states in people who harbour the assessed variant, the average sibship size of those people sampled these data, and the disease risk for people not harbouring the tested variant. 
 
 The approach considers the following disease states:
 * familial - two or more first-degree family members are affected
@@ -20,22 +20,23 @@ The approach is further described in the details section below, and a comprehens
   
 #### Usage examples
 
-Estimate penetrance using input data from the familial and sporadic states *without* confidence intervals:  
+Estimate penetrance using input data from the familial and sporadic states *without* confidence intervals, taking into account disease risk for people not harbouring the tested variant, denoted in the model as *g*:  
+`adpenetrance(N, MF, MS, PF, useG)`
+
+As above, but assuming that $ g=0 $:  
 `adpenetrance(N, MF, MS, PF)`
 
-Estimate penetrance using input data from the familial and unaffected states *with* confidence intervals:  
+Estimate penetrance using input data from the familial and unaffected states *with* confidence intervals, and assuming that $ g=0 $:  
 `adpenetrance(N, MF, MU, PA, PF, MF_SE, MU_SE, Zout)`
 
-Estimate penetrance using input data from the familial and sporadic states *without* confidence intervals, and supply the method with information about the distribution of sibship sizes across the sample data using a 2 column matrix:  
+Estimate penetrance using input data from the familial and sporadic states *without* confidence intervals, assuming that $ g=0 $, and supply the method with information about the distribution of sibship sizes across the sample data using a 2 column matrix:  
 `adpenetrance(N, MF, MS, PF, define_sibstructure=matrix(c(0:4,c(0.18, 0.18, 0.37, 0.16, 0.11)),ncol=2))`
 
-Estimate penetrance according to the rate of familial disease across people harbouring the variant sampled from the familial and sporadic disease states (*without* confidence intervals):
+Estimate penetrance according to the rate of familial disease across people harbouring the variant sampled from the familial and sporadic disease states (*without* confidence intervals), assuming that $ g=0 $:
 `adpenetrance(N, RX, states="fs")`
 
-Estimate penetrance according to the rate of familial disease across people harbouring the variant sampled from the familial and sporadic disease states (*with* confidence intervals):
-`adpenetrance(N, RX, RX_SE, Zout, states="fs")`
-
-
+Estimate penetrance according to the rate of familial disease across people harbouring the variant sampled from the familial and sporadic disease states (*with* confidence intervals), taking into account *g*:
+`adpenetrance(N, RX, RX_SE, Zout, states="fs", useG)`
 
   
   
@@ -83,27 +84,28 @@ Estimate penetrance according to the rate of familial disease across people harb
 #### Details  
 The approach is comprehensively described in the manuscript of ([1](https://doi.org/10.1101/2021.03.16.21253691)) and its supplementary materials.
 
-##### Function Input
+__Function Input__
 
 Input data for penetance calculation can be given as one of two main structures.
 
-In __both data structures__:
+___In both data structures___:
 
 * *Sibship size* (`N`) must be indicated. This should represent the average size of sibships across the samples used to define variant characteristics. It can  be estimated for the sample either directly, based on the average sibship size among the described families, or indirectly, by designating an estimate representative of the sampled population (e.g. available within global databases). In the original publication, we drew upon the [World Bank, World Development Indicators](https://databank.worldbank.org/reports.aspx?source=World-Development-Indicators) database, approximating `N` as the Total Fertility Rate of the regions from which variant frequencies were estimated.
 
-* *Residual disease risk for people not inheriting the variant* (`useG`) is an optional parameter but we recommend providing it where possible. This will affect penetrance estimation particularly in more common traits (e.g. where g>0.01) The parameter can be readily calculated using the `getResidualRisk` function we provide (documentation [here](https://github.com/ThomasPSpargo/adpenetrance/wiki)).
+* *Residual disease risk for people not inheriting the variant* (`useG`) is an optional parameter but we recommend providing it where possible. This will affect penetrance estimation particularly in more common traits (e.g. where g>0.01) The parameter can be readily calculated using the `getResidualRisk` function  provided (documentation [here](https://github.com/ThomasPSpargo/adpenetrance/wiki/getResidualRisk)).
 * The user can optionally indicate the *distribution of sibship sizes across sampled families* (`define_sibstructure`). This should be either a vector of integers containing the sibship sizes of each sampled family or a 2 column matrix or data frame where column 1 details the sibship sizes occuring in the sample and column 2 details the sample proportion to which each sib-size corresponds. This sib-structure information is passed to `adpenetrance.errorfit` and is used to tailor the sibship distribution of an internally-simulated population; where no information is passed to `define_sibstructure`, sibships in the simulated dataset follow a Poisson distribution, with lambda defined by `N`. This simulated population is used to fit a polynomial regression model to predict the difference between an unadjusted penetrance estimate and the true penetrance value. The unadjusted penetrance estimate made by `adpenetrance` is then adjusted by this predicted error to derive the adjusted penetrance estimate (See [1](https://doi.org/10.1101/2021.03.16.21253691) for further details). Supplying accurate information to `define_sibstructure` will allow for a more precise adjustment of the penetrance estimate.
 
-Within __data structure 1__, the user must also indicate:  
+Within ___data structure 1___, the user must also indicate:  
 * *Variant frequency* within populations screened for the variant, drawn from either two or three of the familial (`MF`), sporadic (`MS`) and unaffected (`MU`) states **OR** for the affected (`MA`) and unaffected (`MU`) states.
 * *Weighting factors* (`PA` and/or `PF`) for the variant frequency estimates.
 
-Within __data structure 2__, the user must also indicate:  
+Within ___data structure 2___, the user must also indicate:  
 * *Rate of state X* (`RX`), which is either familial, sporadic, or affected among people harbouring the assessed variant, drawn from either two or three of the familial, sporadic and unaffected states **OR** for the affected and unaffected states as indicated within the `states` argument. State X is always the first state indicated within the states argument.
 * *States* (`states`) that are included for calculating `RX`.
 
 
-##### Information for data structure 1
+___Information for data structure 1___
+
 *Variant frequency* estimates can be given for the following family disease structures ('disease states'):
 * familial (`MF`) - two or more first-degree family members are affected
 * sporadic (`MS`) - one family member is affected (none of their first-degree relatives are affected)
@@ -120,7 +122,8 @@ To additionally calculate confidence intervals for the penetrance estimate, the 
 
 
 
-##### Information for data structure 2
+___Information for data structure 2___
+
 The value of the `RX` argument indicates the rate at which 'state X' occurs across a valid set of disease states among people harbouring the assessed variant. The value of the `states` argument indicates from which states people have been sampled and which state is considered to be 'X' within the function:
 * `"fsu"` - people are sampled from the familial, sporadic and unaffected states and state X is familial
 * `"fs"` - people are sampled from the familial and sporadic states and state X is familial
@@ -134,10 +137,10 @@ To calculate confidence intervals for the penetrance estimate, the user must ind
 
 
   
-##### Output
+#### Output
 The results are returned within a list of elements:
 
-######`$output`
+__`$output`__
 
 This element stores the results, returned within a matrix.
 Rows of the matrix present the rate at which 'state X' occurred across all the states modelled within the input data for people harbouring the assessed variant, the unadjusted penetrance estimate to which this rate corresponds (at the defined `N`, and `useG`), and the adjusted penetrance estimate after correcting for systematic bias within the unadjusted estimate.
@@ -156,18 +159,19 @@ Note that the expected disease state rate should approximately equal the observe
 
 If data are given to allow estimation of error in the penetrance estimate, then the `output` matrix will include estimates of disease state rate and penetrance at the confidence interval bounds. The standard error in the 'observed' rate will also be given.
 
-######`$states`
+__`$states`__
 
 This character string indicates the disease state combination that adpenetrance has used in it's analysis (see details in the 'function input' section above). Check that this matches your expectations; if not, refer back to the input.
 
-######`$ResidualRiskG`
+__`$ResidualRiskG`__
 
-This numeric indicates the probability of disease expected for people in families not harbouring the variant. This corresponds to the `useG` input argument, and will be 0 by default.
+This numeric indicates the probability of disease expected for people in families not harbouring the variant. This value corresponds to the `useG` input argument, and will be 0 by default.
 
 
-######`$errorfit`
+__`$errorfit`__
 
 This contains the polynomial regression model, a lm() fitted for an nth degree polynomial according to Akaike information criterion (AIC) and the optimise() function, to the simulated sibship population as part of the error correction step perormed by the `adpenetrance.errorfit` subfunction. It is provided for reference.
 
+___
 #### References
 1. Spargo, T. P., Opie-Martin, S., Lewis, C. M., Iacoangeli, A., & Al-Chalabi, A. (2021). Calculating variant penetrance using family history of disease and population data. *medRxiv* 2021.03.16.21253691; doi: 10.1101/2021.03.16.21253691

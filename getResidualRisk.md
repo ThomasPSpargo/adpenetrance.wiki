@@ -1,10 +1,11 @@
 ### getResidualRisk function documentation
-###### *Updated 14/10/2022*
-###### The repository is maintained by Thomas Spargo (<thomas.spargo@kcl.ac.uk>) - please reach out with any questions.
+___Updated 14/10/2022___
 
-***
-  #### Description
-The `getResidualRisk` function is a simple function to facilitate calculation of the ADPenetrance disease model parameter `g`, which can be passed to the `useG` argument of `adpenetrance` as an indication of disease risk for family members not inheriting the tested variant.
+_The repository is maintained by Thomas Spargo (<thomas.spargo@kcl.ac.uk>) - please reach out with any questions._
+
+___
+#### Description
+The `getResidualRisk` function is a simple function to facilitate calculation of the ADPenetrance disease model parameter `g`, which can be passed to the `useG` argument of the `adpenetrance` [function](https://github.com/ThomasPSpargo/adpenetrance/wiki/ADPenetrance) as an indication of disease risk for family members not inheriting the tested variant.
   
 #### Usage examples
 
@@ -16,7 +17,7 @@ Estimate residual risk g from PA and MA, calculating MA from values of MS, MF an
 
 #### Arguments
 
-`PA` - Probability of a person from the sampled population of being affected. Must be specified.
+`PA` - Probability of a person from the sampled population of being affected. Required.
 
 `MA` - Variant frequency in the *affected* state. Optional, see details.
 
@@ -29,7 +30,7 @@ Estimate residual risk g from PA and MA, calculating MA from values of MS, MF an
   
 #### Details
 
-The ADPenetrance model parameter `g` can be calculated using this function. `g` is calculated based on
+The ADPenetrance model parameter `g` can be calculated using this function. `g` is calculated based on:
 
 $$\ 
 g = PA \times (1-MA) .
@@ -41,9 +42,12 @@ $$\
 MA = MF \times PF + MS \times (1-PF) .
 $$
 
-The function returns a probability (numeric between 0 and 1), which can be passed to the `useG` argument of the `adpenetrance` function (documentation [here](https://github.com/ThomasPSpargo/adpenetrance/wiki)).
+#### Output
 
-For further details, see the associated manuscript ([1](https://doi.org/10.1101/2021.03.16.21253691)).
+A probability is returned (numeric between 0 and 1), which can be passed to the `useG` argument of the `adpenetrance` function.
 
+For further details, see the function [documentation](https://github.com/ThomasPSpargo/adpenetrance/wiki/ADPenetrance) and the associated manuscript ([1](https://doi.org/10.1101/2021.03.16.21253691)).
+
+___
 #### References
 1. Spargo, T. P., Opie-Martin, S., Lewis, C. M., Iacoangeli, A., & Al-Chalabi, A. (2021). Calculating variant penetrance using family history of disease and population data. *medRxiv* 2021.03.16.21253691; doi: 10.1101/2021.03.16.21253691
