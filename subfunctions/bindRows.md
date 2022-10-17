@@ -1,4 +1,4 @@
-### !name! function documentation
+### bindRows function documentation
 ___Updated 17/10/2022___
 
 _The repository is maintained by Thomas Spargo (<thomas.spargo@kcl.ac.uk>) - please reach out with any questions._
