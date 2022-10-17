@@ -30,7 +30,7 @@ Estimate residual risk g from PA and MA, calculating MA from values of MS, MF an
   
 #### Details
 
-The ADPenetrance model parameter `g` can be calculated using this function. `g` is calculated based on:
+The ADPenetrance model parameter *g* can be calculated using this function. *g* is calculated based on:
 
 $$\ 
 g = PA \times (1-MA) .
@@ -44,9 +44,9 @@ $$
 
 #### Output
 
-A probability is returned (numeric between 0 and 1), which can be passed to the `useG` argument of the `adpenetrance` function.
+A probability is returned (numeric between 0 and 1), which can be passed to the `useG` argument of the  `adpenetrance` function.
 
-For further details, see the function [documentation](https://github.com/ThomasPSpargo/adpenetrance/wiki/ADPenetrance) and the associated manuscript ([1](https://doi.org/10.1101/2021.03.16.21253691)).
+For further details, see the `adpenetrance` [documentation](https://github.com/ThomasPSpargo/adpenetrance/wiki/ADPenetrance) and the associated manuscript ([1](https://doi.org/10.1101/2021.03.16.21253691)).
 
 ___
 #### References

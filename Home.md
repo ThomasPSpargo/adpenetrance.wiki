@@ -8,7 +8,7 @@ Welcome to the ADPenetrance wiki!
 
 This wiki contains usage documentation for each of the R functions associated with this repository.
 
-The `adpenetrance` function is used for the main penetrance estimation step.
+The `adpenetrance` function is used for the main steps of penetrance calculation.
 
 `getResidualRisk` is a helper function to facilitate quick calculation of the risk of disease among people in sampled familie not inheriting the tested variant. The output of this function is to be passed to the `useG` argument of `adpenetrance`.
 
