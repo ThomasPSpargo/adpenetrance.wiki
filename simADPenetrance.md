@@ -1,12 +1,12 @@
 ### simADPenetrance function documentation
-___Updated 17/10/2022___
+___Updated 18/10/2022___
 
 _The repository is maintained by Thomas Spargo (<thomas.spargo@kcl.ac.uk>) - please reach out with any questions._
 
 ___ 
 #### Description
 
-`simADPenetrance` is used to perform simulation studies to test the degree to which age of sampling is expected to influence lifetime penetrance estimation. Users can supply the numeric output by the `checkOnsetVariability` function to the `onsetRateDiff` argument of `simADPenetrance`, indicating a certain  degree of departure from equal onset variability. Various other parameters are provided which can be used to customise this simulation.
+`simADPenetrance` provides a function for performing simulation studies to test the degree to which age of sampling is expected to influence lifetime penetrance estimation across various circumstances. Users can supply the numeric output by `checkOnsetVariability`  to the `onsetRateDiff` argument of `simADPenetrance`, indicating a certain  degree of departure from equal onset variability when sampling across cohorts of people with and without a tested variant. Various other parameters are provided which can be used to customise this simulation.
 
 #### Usage examples
 
@@ -28,7 +28,7 @@ Several usage examples are provided in the `TimeSimulation*.R` scripts provided 
 
 `numfamilies_var` - Number of families to simulate which harbour each variant in `f`.
 
-`scale_novar` - Numeric to indicate scaling of families relative to the value of numfamilies_var. Generates $\ numfamilies_var*scale_novar $ families harbouring one of the competing variants specified in `f_compare` (e.g. if $\ numfamilies_var*scale_novar=50,000 $, and `f_compare` is a vector defining 5 penetrance values for competing variants, then $\ numfamilies_var/length(f_compare)=50,000/5=10,000 $ families with each `f_compare` variant).
+`scale_novar` - Numeric to indicate scaling of families relative to the value of numfamilies_var. Generates a comparator population of families without the variant of penetrance `f` interest according to the number of families with the variant (indicated by `numfamilies_var`) multipled by the value of `scale_novar`. Those families generated will be assigned one of the competing variants specified in `f_compare` (e.g. if $\ {numfamilies\\_var}\times{scale\\_novar}=50,000 $, and `f_compare` is a vector defining 5 penetrance values for competing variants, then 10,000 families are generated with each `f_compare` variant).
 
 `sibstructureCustom` - Specify a custom sibship population structure. See [here](https://github.com/ThomasPSpargo/adpenetrance/wiki/ADPenetrance#details) for details.
 
@@ -40,9 +40,9 @@ Several usage examples are provided in the `TimeSimulation*.R` scripts provided 
 
 `f_cohort_only` - Logical, defaults to FALSE. Run simulation with `f` cohort only, generating RX for analysis with [`adpenetrance`](https://github.com/ThomasPSpargo/adpenetrance/wiki/ADPenetrance) based on proportion of those states modelled across families where `f` occurs. Certain other arguments are ignored if TRUE. These are: `f_compare`, `scale_novar`. 
 
-`eldestAt0` - Logical, defaults to FALSE. Is passed to the `genFamily` subfunction. See Details and the `genFamily` documentation [here](https://github.com/ThomasPSpargo/adpenetrance/wiki/subfunctions/genFamily). 
+`eldestAt0` - Logical, defaults to FALSE. Is passed to the `genFamily` subfunction. See Details and the `genFamily` documentation [here](https://github.com/ThomasPSpargo/adpenetrance/wiki/genFamily). 
 
-`stepHazard` - Logical, defaults to FALSE. Is passed to the `genFamily` subfunction. See Details and the `genFamily` documentation [here](https://github.com/ThomasPSpargo/adpenetrance/wiki/subfunctions/genFamily).
+`stepHazard` - Logical, defaults to FALSE. Is passed to the `genFamily` subfunction. See Details and the `genFamily` documentation [here](https://github.com/ThomasPSpargo/adpenetrance/wiki/genFamily).
 
 `benchmark` - Logical, defaults to FALSE. Set TRUE to return benchmark estimate of minimum time required for simulation study given the current arguments set. Benchmarks are very approximate.
 
@@ -54,7 +54,7 @@ Two of the `simADPenetrance` arguments are passed to subfunctions within:
 
 `eldestAt0`: If set to TRUE, adjusts the family ages such that the eldest parent is assigned age 0 at the first time of sampling, where 0 is the last time point where no family members could be affected by disease. If FALSE, the default, the youngest family member is at age 0, and thus at the first time of sampling all other family members have some probability of being affected by disease. Setting `eldestAt0=TRUE` is not representative of a real population since all people have parents who may have been affected at an earlier time.
 
-`stepHazard`: If FALSE, disease risks at each time point are determined using the `affAtAge` subfunction (see [here](https://github.com/ThomasPSpargo/adpenetrance/wiki/subfunctions/affAtAge)). If TRUE, disease risk at the first time of sampling is determined using the `affAtAge` subfunction. Thereafter, cumulative risk across each subsequent time of sampling is determined based on additional risk across the relevant ages of for onset (determined according to `numsteps`, `onsetRateDiff`, and whether the individual has the variant). Setting TRUE is not recommended because higher ('familial'/'sporadic') disease state proportions are systematically underrepresented under the 'stepwise' approach.
+`stepHazard`: If FALSE, disease risks at each time point are determined using the `affAtAge` subfunction (see [here](https://github.com/ThomasPSpargo/adpenetrance/wiki/affAtAge)). If TRUE, disease risk at the first time of sampling is determined using the `affAtAge` subfunction. Thereafter, cumulative risk across each subsequent time of sampling is determined based on additional risk across the relevant ages of for onset (determined according to `numsteps`, `onsetRateDiff`, and whether the individual has the variant). Setting TRUE is not recommended because higher ('familial'/'sporadic') disease state proportions are systematically underrepresented under the 'stepwise' approach.
 
 
 
@@ -75,16 +75,16 @@ _Population_:The modelled population as defined in which_sibstructure
 _Tailoring_: Whether adjusted penetrance estimates were adjusted using:
  * Poisson: the default sibhship distribution generated by default within the adpenetrance function.
  * Tailored: The an approximation of the sibship distribution for the population modelled.
- * No correction: 'Step-3' penetrance estimates before applying any correction.
+ * No correction: 'Step-3' penetrance estimates before adjustment by either Poisson or Tailored.
  
  
-_TruePenetrance_: The true penetrance, each row will have one of the values specified in the argument 'f'
+_TruePenetrance_: The true penetrance, each row will have one of the values specified in the argument `f`
  
 _States.Modelled_:One of the 5 valid disease state combinations, each row will be one of the options set in the states argument
  
-_modif_: Time from first sampling, starting from 0 until the youngest member of each simulated family has passed the timepoint indicated in the 'numsteps' argument
+_modif_: Time from first sampling, starting from 0 until the youngest member of each simulated family has passed the timepoint indicated in the `numsteps` argument
  
-_Estimate.difference_: Difference between true and estimated penetrance, averaged across number of repetitions for each value of 'f' (as specified in 'amplify_f' argument).
+_Estimate.difference_: Difference between true and estimated penetrance, averaged across number of repetitions for each value of `f` (as specified in `amplify_f` argument).
 
 
 ___

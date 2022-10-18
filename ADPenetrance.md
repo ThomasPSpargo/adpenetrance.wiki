@@ -32,7 +32,7 @@ Estimate penetrance using input data from the familial and unaffected states *wi
 Estimate penetrance using input data from the familial and sporadic states *without* confidence intervals, assuming that $\ g=0 $, and supply the method with information about the distribution of sibship sizes across the sample data using a 2 column matrix:  
 `adpenetrance(N, MF, MS, PF, define_sibstructure=matrix(c(0:4,c(0.18, 0.18, 0.37, 0.16, 0.11)),ncol=2))`
 
-Estimate penetrance according to the rate of familial disease across people harbouring the variant sampled from the familial and sporadic disease states (*without* confidence intervals), assuming that $ g=0 $:
+Estimate penetrance according to the rate of familial disease across people harbouring the variant sampled from the familial and sporadic disease states (*without* confidence intervals), assuming that $\ g=0 $:
 `adpenetrance(N, RX, states="fs")`
 
 Estimate penetrance according to the rate of familial disease across people harbouring the variant sampled from the familial and sporadic disease states (*with* confidence intervals), taking into account *g*:

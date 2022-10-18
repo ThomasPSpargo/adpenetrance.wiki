@@ -34,7 +34,7 @@ aff<-affAtAge(vargroup,age,var.Char)
   
 #### Details
 
-The `var.Chars` argument input is generated using `varChars` function See documentation [here](https://github.com/ThomasPSpargo/adpenetrance/wiki/subfunctions/varChars).
+The `var.Chars` argument input is generated using `varChars` function See documentation [here](https://github.com/ThomasPSpargo/adpenetrance/wiki/varChars).
 
 `affAtAge` is to be called recursively within the `genFamily` function.
 
