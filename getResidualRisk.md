@@ -1,19 +1,19 @@
 ### getResidualRisk function documentation
-___Updated 14/10/2022___
+___Updated 14/11/2022___
 
 _The repository is maintained by Thomas Spargo (<thomas.spargo@kcl.ac.uk>) - please reach out with any questions._
 
 ___
 #### Description
-The `getResidualRisk` function is a simple function to facilitate calculation of the ADPenetrance disease model parameter `g`, which can be passed to the `useG` argument of the `adpenetrance` [function](https://github.com/ThomasPSpargo/adpenetrance/wiki/ADPenetrance) as an indication of disease risk for family members not inheriting the tested variant.
+The `getResidualRisk` function is a simple function to facilitate calculation of the ADPenetrance disease model parameter `g`, which can be passed to the `useG` argument of the `adpenetrance` [function](https://github.com/ThomasPSpargo/adpenetrance/wiki/ADPenetrance) as an indication of disease risk for family members not harbouring the tested variant.
   
 #### Usage examples
 
-Estimate residual risk g from PA and MA directly:  
-`getResidualRisk(PA, MA)`
+Estimate residual risk g directly from PA, PM and MA :  
+`getResidualRisk(PA, MA, PM)`
 
-Estimate residual risk g from PA and MA, calculating MA from values of MS, MF and PF: 
-`getResidualRisk(PA, MS, MF, PF)`
+Estimate residual risk g from PA, PM, and MA, calculating MA from values of MS, MF and PF and calculating PM from MA, PA, and MU: 
+`getResidualRisk(PA, MS, MF, MU, PF)`
 
 #### Arguments
 
@@ -21,9 +21,13 @@ Estimate residual risk g from PA and MA, calculating MA from values of MS, MF an
 
 `MA` - Variant frequency in the *affected* state. Optional, see details.
 
+`PM` - Probability of a person from the sampled population harbouring variant M, Optional, see details.
+
 `MF` - Variant frequency in the *familial* state. Optional, see details.
 
 `MS` - Variant frequency in the *sporadic* state. Optional, see details.
+
+`MU` - Variant frequency in the *unaffected* state. Optional, see details.
 
 `PF` - Probability of being familial if affected (i.e. the disease first-degree familiality rate).
 
@@ -33,14 +37,23 @@ Estimate residual risk g from PA and MA, calculating MA from values of MS, MF an
 The ADPenetrance model parameter *g* can be calculated using this function. *g* is calculated based on:
 
 $$\ 
-g = PA \times (1-MA) .
+g = \frac{PA \times (1-MA)}{1-PM} .
 $$
 
-`PA` must always be supplied, to this function. `MA` can be provided directly or be calculated based on  sum of `MF` and `MS`, weighted by `PF`:
+`PA` must always be supplied, to this function. `MA` and `PM` can be provided directly or be calculated using weighted sums.
+
+Calculation of `MA` uses `MF` and `MS`, weighted by `PF`:
 
 $$\ 
 MA = MF \times PF + MS \times (1-PF) .
 $$
+
+Calculation of `PM` uses `MA` and `MU`, weighted by `PA`:
+
+$$\ 
+PM = MA \times PA + MU \times (1-PA) .
+$$
+
 
 #### Output
 

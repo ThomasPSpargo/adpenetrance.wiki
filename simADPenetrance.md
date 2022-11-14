@@ -1,5 +1,5 @@
 ### simADPenetrance function documentation
-___Updated 18/10/2022___
+___Updated 14/11/2022___
 
 _The repository is maintained by Thomas Spargo (<thomas.spargo@kcl.ac.uk>) - please reach out with any questions._
 
@@ -7,6 +7,8 @@ ___
 #### Description
 
 `simADPenetrance` provides a function for performing simulation studies to test the degree to which age of sampling is expected to influence lifetime penetrance estimation across various circumstances. Users can supply the numeric output by `checkOnsetVariability`  to the `onsetRateDiff` argument of `simADPenetrance`, indicating a certain  degree of departure from equal onset variability when sampling across cohorts of people with and without a tested variant. Various other parameters are provided which can be used to customise this simulation.
+
+The _ggplot2_ (version 3.4.0; ref 1), _reshape2_ (version 1.4.4; ref [2](https://doi.org/10.18637/jss.v021.i12)), and _plyr_ (version 1.8.7; ref [3](https://doi.org/10.18637/jss.v040.i01)) packages are dependencies for simADPenetrance.
 
 #### Usage examples
 
@@ -32,7 +34,7 @@ Several usage examples are provided in the `TimeSimulation*.R` scripts provided 
 
 `sibstructureCustom` - Specify a custom sibship population structure. See [here](https://github.com/ThomasPSpargo/adpenetrance/wiki/ADPenetrance#details) for details.
 
-`which_sibstructure` - Specify which sibship distributions (sibstructure) to test; `1`=UK,`2`=NS,`3`=Custom. Defaults to `c(1,2)`, the two in-built sibstructures. Further details about the preset options are provided in Figure S3 of the manuscript associated with this repository ([1](https://doi.org/10.1101/2021.03.16.21253691)) and briefly [here](https://github.com/ThomasPSpargo/adpenetrance/tree/master/approach_validation#simulation_studies).
+`which_sibstructure` - Specify which sibship distributions (sibstructure) to test; `1`=UK,`2`=NS,`3`=Custom. Defaults to `c(1,2)`, the two in-built sibstructures. Further details about the preset options are provided in Figure S3 of the manuscript associated with this repository ([4](https://doi.org/10.1101/2021.03.16.21253691)) and briefly [here](https://github.com/ThomasPSpargo/adpenetrance/tree/master/approach_validation#simulation_studies).
 
 `nameSibstructureCustom` - If providing a custom sibstructure (see `sibstructureCustom` and `which_sibstructure` arguments), specify a string to use in naming the custom structure in the output plot. Defaults to `"Custom sibstructure"`.
 
@@ -48,7 +50,7 @@ Several usage examples are provided in the `TimeSimulation*.R` scripts provided 
 
 #### Details
 
-`simADPenetrance` was applied in the `TimeSimulation*.R` scripts available [here](https://github.com/ThomasPSpargo/adpenetrance/tree/master/approach_validation/simulation_studies). These illustrate several scenarios across which data may be sampled. Full descriptions of these scenarios are available in the associated manuscript ([1](https://doi.org/10.1101/2021.03.16.21253691)).
+`simADPenetrance` was applied in the `TimeSimulation*.R` scripts available [here](https://github.com/ThomasPSpargo/adpenetrance/tree/master/approach_validation/simulation_studies). These illustrate several scenarios across which data may be sampled. Full descriptions of these scenarios are available in the associated manuscript ([4](https://doi.org/10.1101/2021.03.16.21253691)).
 
 Two of the `simADPenetrance` arguments are passed to subfunctions within:
 
@@ -89,4 +91,7 @@ _Estimate.difference_: Difference between true and estimated penetrance, average
 
 ___
 #### References
-1. Spargo, T. P., Opie-Martin, S., Lewis, C. M., Iacoangeli, A., & Al-Chalabi, A. (2021). Calculating variant penetrance using family history of disease and population data. *medRxiv* 2021.03.16.21253691; doi: 10.1101/2021.03.16.21253691
+1. Wickham, H. (2016). *ggplot2: Elegant Graphics for Data Analysis*. Springer-Verlag New York.
+2.	Wickham, H. (2007) Reshaping Data with the reshape Package. *J Stat Softw.*; 21(12):1-20. doi:10.18637/jss.v021.i12
+3. Wickham, H. (2011). The Split-Apply-Combine Strategy for Data Analysis. *J Stat Softw.* 40(1):1-29. doi: 10.18637/jss.v040.i01
+4. Spargo, T. P., Opie-Martin, S., Lewis, C. M., Iacoangeli, A., & Al-Chalabi, A. (2021). Calculating variant penetrance using family history of disease and population data. *medRxiv* 2021.03.16.21253691; doi: 10.1101/2021.03.16.21253691
