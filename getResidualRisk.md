@@ -1,5 +1,5 @@
 ### getResidualRisk function documentation
-___Updated 14/11/2022___
+___Updated 16/12/2022___
 
 _The repository is maintained by Thomas Spargo (<thomas.spargo@kcl.ac.uk>) - please reach out with any questions._
 
@@ -40,7 +40,7 @@ $$\
 g = \frac{PA \times (1-MA)}{1-PM} .
 $$
 
-`PA` must always be supplied, to this function. `MA` and `PM` can be provided directly or be calculated using weighted sums.
+`PA` must always be supplied to this function. `MA` and `PM` can be provided directly or be calculated using weighted sums.
 
 Calculation of `MA` uses `MF` and `MS`, weighted by `PF`:
 
@@ -59,8 +59,8 @@ $$
 
 A probability is returned (numeric between 0 and 1), which can be passed to the `useG` argument of the  `adpenetrance` function.
 
-For further details, see the `adpenetrance` [documentation](https://github.com/ThomasPSpargo/adpenetrance/wiki/ADPenetrance) and the associated manuscript ([1](https://doi.org/10.1101/2021.03.16.21253691)).
+For further details, see the `adpenetrance` [documentation](https://github.com/ThomasPSpargo/adpenetrance/wiki/ADPenetrance) and the associated manuscript ([1](https://doi.org/10.1186/s13073-022-01142-7)).
 
 ___
 #### References
-1. Spargo, T. P., Opie-Martin, S., Lewis, C. M., Iacoangeli, A., & Al-Chalabi, A. (2021). Calculating variant penetrance using family history of disease and population data. *medRxiv* 2021.03.16.21253691; doi: 10.1101/2021.03.16.21253691
+1. Spargo, T. P., Opie-Martin, S., Bowles, H., Lewis, C. M., Iacoangeli, A., & Al-Chalabi, A. (2022). Calculating variant penetrance from family history of disease and average family size in population-scale data. *Genome Medicine* 14, 141. doi: 10.1186/s13073-022-01142-7

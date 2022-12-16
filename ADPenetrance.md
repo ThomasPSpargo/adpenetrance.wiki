@@ -1,5 +1,5 @@
 ### ADPenetrance function documentation
-___Updated 14/10/2022___
+___Updated 16/12/2022___
 
 _The repository is maintained by Thomas Spargo (<thomas.spargo@kcl.ac.uk>) - please reach out with any questions._
 ___
@@ -14,7 +14,7 @@ The approach considers the following disease states:
 
 To operate the approach, input data must be include any two or three of the familial, sporadic and unaffected states **OR** for the affected and unaffected states.
 
-The approach is further described in the details section below, and a comprehensive outline of the method is given in ([1](https://doi.org/10.1101/2021.03.16.21253691)).
+The approach is further described in the details section below, and a comprehensive outline of the method is given in ([1](https://doi.org/10.1186/s13073-022-01142-7)).
 
 
   
@@ -82,7 +82,7 @@ Estimate penetrance according to the rate of familial disease across people harb
   
   
 #### Details  
-The approach is comprehensively described in the manuscript of ([1](https://doi.org/10.1101/2021.03.16.21253691)) and its supplementary materials.
+The approach is comprehensively described in the associated manuscript ([1](https://doi.org/10.1186/s13073-022-01142-7)) and its supplementary materials.
 
 __Function Input__
 
@@ -93,7 +93,7 @@ ___In both data structures___:
 * *Sibship size* (`N`) must be indicated. This should represent the average size of sibships across the samples used to define variant characteristics. It can  be estimated for the sample either directly, based on the average sibship size among the described families, or indirectly, by designating an estimate representative of the sampled population (e.g. available within global databases). In the original publication, we drew upon the [World Bank, World Development Indicators](https://databank.worldbank.org/reports.aspx?source=World-Development-Indicators) database, approximating `N` as the Total Fertility Rate of the regions from which variant frequencies were estimated.
 
 * *Residual disease risk for people not inheriting the variant* (`useG`) is an optional parameter but we recommend providing it where possible. This will affect penetrance estimation particularly in more common traits (e.g. where g>0.01) The parameter can be readily calculated using the `getResidualRisk` function  provided (documentation [here](https://github.com/ThomasPSpargo/adpenetrance/wiki/getResidualRisk)).
-* The user can optionally indicate the *distribution of sibship sizes across sampled families* (`define_sibstructure`). This should be either a vector of integers containing the sibship sizes of each sampled family or a 2 column matrix or data frame where column 1 details the sibship sizes occuring in the sample and column 2 details the sample proportion to which each sib-size corresponds. This sib-structure information is passed to `adpenetrance.errorfit` and is used to tailor the sibship distribution of an internally-simulated population; where no information is passed to `define_sibstructure`, sibships in the simulated dataset follow a Poisson distribution, with lambda defined by `N`. This simulated population is used to fit a polynomial regression model to predict the difference between an unadjusted penetrance estimate and the true penetrance value. The unadjusted penetrance estimate made by `adpenetrance` is then adjusted by this predicted error to derive the adjusted penetrance estimate (See [1](https://doi.org/10.1101/2021.03.16.21253691) for further details). Supplying accurate information to `define_sibstructure` will allow for a more precise adjustment of the penetrance estimate.
+* The user can optionally indicate the *distribution of sibship sizes across sampled families* (`define_sibstructure`). This should be either a vector of integers containing the sibship sizes of each sampled family or a 2 column matrix or data frame where column 1 details the sibship sizes occuring in the sample and column 2 details the sample proportion to which each sib-size corresponds. This sib-structure information is passed to `adpenetrance.errorfit` and is used to tailor the sibship distribution of an internally-simulated population; where no information is passed to `define_sibstructure`, sibships in the simulated dataset follow a Poisson distribution, with lambda defined by `N`. This simulated population is used to fit a polynomial regression model to predict the difference between an unadjusted penetrance estimate and the true penetrance value. The unadjusted penetrance estimate made by `adpenetrance` is then adjusted by this predicted error to derive the adjusted penetrance estimate (See [1](https://doi.org/10.1186/s13073-022-01142-7) for further details). Supplying accurate information to `define_sibstructure` will allow for a more precise adjustment of the penetrance estimate.
 
 Within ___data structure 1___, the user must also indicate:  
 * *Variant frequency* within populations screened for the variant, drawn from either two or three of the familial (`MF`), sporadic (`MS`) and unaffected (`MU`) states **OR** for the affected (`MA`) and unaffected (`MU`) states.
@@ -151,9 +151,9 @@ The disease state rate result is presented in two forms:
 
 If data are specified using **structure 1**, then the 'observed' rate has been calculated as a weighted proportion of the variant frequencies defined in the input data. If data are specified using **structure 2** then the 'observed' rate is the value defined as `RX`.
 
-The 'expected' rate is one of a series of 'state X' rates stored in a lookup table that is generated within the function. These are derived as per the disease model equations followed within this method ([1](https://doi.org/10.1101/2021.03.16.21253691), updated citation needed for model incorporating the 'g' term)  for values of penetrance between 0 and 1 at intervals of 0.0001 and the sibship size `N`. The expected rate shown in the output represents closest match in the lookup table to the observed rate.
+The 'expected' rate is one of a series of 'state X' rates stored in a lookup table that is generated within the function. These are derived as per the disease model equations followed within this method ([1](https://doi.org/10.1186/s13073-022-01142-7), updated citation needed for model incorporating the 'g' term)  for values of penetrance between 0 and 1 at intervals of 0.0001 and the sibship size `N`. The expected rate shown in the output represents closest match in the lookup table to the observed rate.
 
-The unadjusted penetrance estimate is obtained from the ookup table and corresponds directly to the 'expected' disease state rate. The adjusted penetrance estimate is derived from the unadjusted estimate and error predicted in this estimate under an nth degree polynomial regression model which is fitted by `adpenetrance.errorfit`: `adjusted penetrance = unadjusted penetrance + predicted error`. Refer to ([1](https://doi.org/10.1101/2021.03.16.21253691)) for further detail on fitting this model.
+The unadjusted penetrance estimate is obtained from the ookup table and corresponds directly to the 'expected' disease state rate. The adjusted penetrance estimate is derived from the unadjusted estimate and error predicted in this estimate under an nth degree polynomial regression model which is fitted by `adpenetrance.errorfit`: `adjusted penetrance = unadjusted penetrance + predicted error`. Refer to ([1](https://doi.org/10.1186/s13073-022-01142-7)) for further detail on fitting this model.
 
 Note that the expected disease state rate should approximately equal the observed rate. An exception to this would be if the unadjusted penetrance is estimated to be 0 or 1. In this scenario, the observed and expected rates may deviate, as the observed rate could be less than or exceed the rate expected respectively at penetrance values of 0 and 1.
 
@@ -174,4 +174,4 @@ This contains the polynomial regression model, a lm() fitted for an nth degree p
 
 ___
 #### References
-1. Spargo, T. P., Opie-Martin, S., Lewis, C. M., Iacoangeli, A., & Al-Chalabi, A. (2021). Calculating variant penetrance using family history of disease and population data. *medRxiv* 2021.03.16.21253691; doi: 10.1101/2021.03.16.21253691
+1. Spargo, T. P., Opie-Martin, S., Bowles, H., Lewis, C. M., Iacoangeli, A., & Al-Chalabi, A. (2022). Calculating variant penetrance from family history of disease and average family size in population-scale data. *Genome Medicine* 14, 141. doi: 10.1186/s13073-022-01142-7
